@@ -1,10 +1,10 @@
-# Agres
+# Shelfry
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues live as GitHub issues in `OkaaJelantik/Agres`, driven with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live as GitHub issues in `OkaaJelantik/shelfry`, driven with the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

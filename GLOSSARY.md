@@ -1,4 +1,4 @@
-# Agres
+# Shelfry
 
 A desktop app for managing the agentic-coding resources a developer owns — Skills first,
 MCP configs and design-template context later — and projecting them into the projects
@@ -8,15 +8,16 @@ understand, not a new agent protocol.
 ## Language
 
 **Workspace**:
-A project directory registered with Agres by absolute path. It is the only unit an agent
+A project directory registered with shelfry by absolute path. It is the only unit an agent
 can read from, and the only boundary in which Skills are enabled or disabled.
 _Avoid_: Project, repo, target
 
 **Library**:
-The single application-owned directory tree at `~/Agres` that holds fetched Skills and
+The single application-owned directory tree at `~/shelfry` that holds fetched Skills and
 the lock file for them. Imports land here; nothing is installed into a workspace until the
-user applies it.
-_Avoid_: Catalog, store, cache
+user applies it. Library is scoped to one resource kind: the Skills Library is the only one
+that exists in v1, and a Templates Library is a sibling, not a section of it.
+_Avoid_: Catalog, store, cache, Collection
 
 **Library Item**:
 One Skill held in the Library, identified by its Skill name, with the upstream source,
@@ -41,7 +42,7 @@ The Install row survives either way.
 _Avoid_: Active, on/off, paused
 
 **Adopted**:
-A Library Item that was already present in a Workspace before Agres registered it and has
+A Library Item that was already present in a Workspace before shelfry registered it and has
 since been taken over by the Library. Until adopted it is shown as external. Never move a
 skill into the Library without the user adopting that row explicitly.
 _Avoid_: Imported, migrated, claimed

@@ -1,0 +1,107 @@
+/* PROTOTYPE — split-pane layout (chosen 2026-12-06). Throwaway. */
+
+/* Spacious by design: this pane is read, not scanned. The rail keeps the compact 36px rows. */
+.content { max-width: 1320px; }
+
+.split {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: var(--space-32);
+  border-top: 1px solid var(--color-light-gray);
+  align-items: start;
+  padding-top: var(--space-24);
+}
+@media (max-width: 1100px) { .split { grid-template-columns: 1fr; gap: var(--space-24); } }
+
+/* ---------- left rail (compact, scanned) ---------- */
+.bp-rail { position: sticky; top: var(--space-24); }
+.bp-master {
+  display: flex; align-items: center; gap: var(--space-8);
+  height: var(--row-h); padding: 0 var(--space-12); width: 100%;
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-light-gray);
+  text-align: left; color: var(--color-charcoal); font: inherit;
+  border-radius: var(--radius-md);
+}
+.bp-master:hover { background: var(--color-light-gray-faint); }
+.bp-master[aria-current="true"] { background: var(--color-light-gray-soft); }
+.bp-master .skill-name { flex: 1; text-align: left; }
+.bp-master:focus-visible { outline: 1px solid var(--color-charcoal); outline-offset: -2px; }
+
+/* ---------- detail pane (read, so it gets air) ---------- */
+.bp-detail { min-width: 0; }
+.bp-detail-head { display: flex; align-items: center; gap: var(--space-12); }
+.bp-name {
+  font-size: var(--fs-headline-lg); font-weight: 700; margin: 0;
+  font-family: var(--font-mono); letter-spacing: -0.01em;
+}
+.bp-desc {
+  font-size: var(--fs-body-lg); color: var(--color-charcoal);
+  margin: var(--space-12) 0 0; max-width: 68ch; line-height: 1.6;
+}
+
+.bp-meta {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr);
+  gap: var(--space-12) var(--space-24);
+  margin: var(--space-24) 0 0; padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-light-gray);
+  border-bottom: 1px solid var(--color-light-gray);
+}
+.bp-meta dt { font-size: var(--fs-label-md); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate); padding-top: 3px; }
+.bp-meta dd { margin: 0; font-size: var(--fs-body-md); word-break: break-word; }
+.bp-meta dd.mono { line-height: 1.7; }
+
+/* ---------- SKILL.md preview in its own scroll frame ---------- */
+.bp-preview-block { margin-top: var(--space-24); }
+.bp-frame {
+  position: relative;
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  overflow: hidden;
+}
+.bp-frame-bar {
+  display: flex; align-items: center; gap: var(--space-8);
+  height: 30px; padding: 0 var(--space-12);
+  background: var(--color-light-gray-faint);
+  border-bottom: 1px solid var(--color-light-gray);
+  font-family: var(--font-mono); font-size: var(--fs-label-sm);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate);
+}
+.bp-frame-bar .path { text-transform: none; letter-spacing: 0; font-size: var(--fs-code); color: var(--color-slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-frame-bar .count { margin-left: auto; letter-spacing: 0.04em; }
+
+.bp-skillmd {
+  height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-light-gray) transparent;
+}
+.bp-skillmd::-webkit-scrollbar { width: 10px; }
+.bp-skillmd::-webkit-scrollbar-track { background: transparent; }
+.bp-skillmd::-webkit-scrollbar-thumb { background: var(--color-light-gray); border-radius: var(--radius-full); border: 3px solid var(--color-white); }
+.bp-skillmd > *:first-child { margin-top: 0; }
+
+.bp-skillmd h3 {
+  font-size: var(--fs-headline-md); font-weight: 700;
+  margin: var(--space-24) 0 var(--space-8);
+}
+.bp-skillmd h4 {
+  font-size: var(--fs-body-md); font-weight: 700;
+  margin: var(--space-16) 0 var(--space-4);
+}
+.bp-skillmd p { margin: 0 0 var(--space-12); font-size: var(--fs-body-md); color: var(--color-charcoal); line-height: 1.65; max-width: 68ch; }
+.bp-skillmd ul { margin: 0 0 var(--space-12); padding-left: var(--space-24); }
+.bp-skillmd li { font-size: var(--fs-body-md); line-height: 1.65; margin-bottom: var(--space-4); }
+.bp-skillmd code { font-family: var(--font-mono); font-size: var(--fs-code); background: var(--color-light-gray-faint); padding: 1px 4px; border-radius: var(--radius-sm); }
+.bp-skillmd pre {
+  margin: 0 0 var(--space-12); background: var(--color-light-gray-faint);
+  border: 1px solid var(--color-light-gray); border-radius: var(--radius-sm);
+  padding: var(--space-12) var(--space-16); overflow-x: auto;
+}
+.bp-skillmd pre code { background: none; padding: 0; border: 0; font-size: var(--fs-code); color: var(--color-charcoal-deep); }
+.bp-skillmd hr { border: 0; border-top: 1px solid var(--color-light-gray); margin: var(--space-16) 0; }
+
+/* ---------- installed-in ---------- */
+.bp-installs { margin-top: var(--space-32); }

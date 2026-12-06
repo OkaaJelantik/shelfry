@@ -1,7 +1,7 @@
 # One working directory for the whole Library, with skills-lock.json as the hash source
 
-The Library is a single `npx skills` working directory (`~/Agres/.agents/skills` plus
-`~/Agres/skills-lock.json`) rather than a content-addressed tree of versions. The CLI
+The Library is a single `npx skills` working directory (`~/shelfry/.agents/skills` plus
+`~/shelfry/skills-lock.json`) rather than a content-addressed tree of versions. The CLI
 already records `commit`, `computedHash` and `skillPath` per skill there, and
 `skills list --json` reports `tracked`, `modified` or `missing` against that lock, so
 re-hashing and version layering would duplicate a source of truth that exists. Workspace

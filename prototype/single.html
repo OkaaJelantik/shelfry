@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shelfry — UI prototype (throwaway)</title>
+<style>
+/* PROTOTYPE — tokens transcribed from DESIGN.md. Throw away with the prototype. */
+:root {
+  --color-charcoal: #36454f;
+  --color-charcoal-deep: #243039;
+  --color-charcoal-soft: #4a5b66;
+  --color-slate: #5f6f7d;
+  --color-slate-soft: #6b7d8d;
+  --color-light-gray: #d3d3d3;
+  --color-light-gray-soft: #eaeaea;
+  --color-light-gray-faint: #f5f5f5;
+  --color-white: #ffffff;
+
+  --font-sans: "DejaVu Sans", sans-serif;
+  --font-mono: "DejaVu Sans Mono", monospace;
+
+  --fs-display: 28px;
+  --fs-headline-lg: 20px;
+  --fs-headline-md: 16px;
+  --fs-body-lg: 15px;
+  --fs-body-md: 13px;
+  --fs-body-sm: 12px;
+  --fs-label-lg: 12px;
+  --fs-label-md: 11px;
+  --fs-label-sm: 10px;
+  --fs-code: 12px;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 9999px;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --sidebar-w: 216px;
+  --row-h: 36px;
+
+  --shadow-float: 0 4px 16px rgba(54, 69, 79, 0.12);
+  --ring-focus: 0 0 0 2px rgba(74, 91, 102, 0.2);
+}
+
+/* PROTOTYPE — shared chrome (shell, sidebar, header, rows, chips) transcribed from DESIGN.md. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-md);
+  line-height: 1.55;
+  color: var(--color-charcoal);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+
+/* ---------- shell ---------- */
+.sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--color-light-gray-faint);
+  border-right: 1px solid var(--color-light-gray);
+  padding: var(--space-16) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-16);
+}
+.brand-mark {
+  font-size: var(--fs-headline-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-version { font-family: var(--font-mono); font-size: var(--fs-label-md); color: var(--color-slate); }
+.sidebar-label {
+  display: flex; align-items: baseline; gap: var(--space-8);
+  font-size: var(--fs-label-md);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+  padding: var(--space-16) var(--space-12) var(--space-4);
+}
+.sidebar-label:first-of-type { padding-top: var(--space-8); }
+.sidebar-tier {
+  font-size: var(--fs-label-sm);
+  letter-spacing: 0.06em;
+  color: var(--color-slate-soft);
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-sm);
+  padding: 0 3px;
+  font-weight: 400;
+}
+.sidebar-soon {
+  margin: 0; padding: var(--space-4) var(--space-12) var(--space-8);
+  font-size: var(--fs-body-sm); line-height: 1.45; color: var(--color-slate-soft);
+  max-width: 24ch;
+}
+.nav-group { display: flex; flex-direction: column; gap: var(--space-4); }
+.nav-group > .sidebar-label { padding-left: var(--space-12); }
+/* children hang off the group label: indent + a guide rail that stops at the last child */
+.nav-group > .nav-item,
+.nav-group > .sidebar-soon { margin-left: var(--space-16); }
+.nav-group > .nav-item { position: relative; }
+.nav-group > .nav-item::before {
+  content: ""; position: absolute; left: calc(-1 * var(--space-16) + 7px);
+  top: calc(-1 * var(--space-4)); bottom: calc(-1 * var(--space-4));
+  width: 1px; background: var(--color-light-gray);
+}
+.nav-group > .nav-item:first-of-type::before { top: 50%; }
+.nav-group > .nav-item:last-of-type::before { bottom: 50%; }
+/* a lone child has no sibling to connect to: indent alone carries the nesting */
+.nav-group > .nav-item:only-of-type::before { display: none; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--row-h);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-slate);
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: var(--color-light-gray-soft); color: var(--color-charcoal); }
+.nav-item[aria-current="page"] { background: var(--color-light-gray-soft); color: var(--color-charcoal); font-weight: 700; }
+.nav-count { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-label-md); color: var(--color-slate); }
+.sidebar-foot { margin-top: auto; padding: var(--space-12); border-top: 1px solid var(--color-light-gray); color: var(--color-slate); font-size: var(--fs-body-sm); }
+.sidebar-foot .mono { font-family: var(--font-mono); font-size: var(--fs-code); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- main ---------- */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-light-gray);
+}
+.page-title { font-size: var(--fs-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+.page-sub { color: var(--color-slate); font-size: var(--fs-body-sm); margin: var(--space-4) 0 0; }
+.header-actions { display: flex; align-items: center; gap: var(--space-8); }
+
+.content { padding: var(--space-24); max-width: 1200px; width: 100%; }
+.toolbar { display: flex; align-items: center; gap: var(--space-12); padding-bottom: var(--space-8); }
+.toolbar .spacer { flex: 1; }
+
+/* ---------- buttons ---------- */
+.btn {
+  height: 32px;
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--fs-body-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+  background: transparent;
+}
+.btn-primary { background: var(--color-charcoal); color: var(--color-white); }
+.btn-primary:hover { background: var(--color-charcoal-deep); }
+.btn-secondary { background: var(--color-white); color: var(--color-charcoal); border-color: var(--color-light-gray); }
+.btn-secondary:hover { background: var(--color-light-gray-faint); }
+.btn-ghost { color: var(--color-slate); }
+.btn-ghost:hover { background: var(--color-light-gray-faint); color: var(--color-charcoal); }
+.btn:focus-visible { outline: 1px solid var(--color-charcoal); outline-offset: 0; box-shadow: var(--ring-focus); }
+.btn[disabled] { color: var(--color-slate-soft); background: var(--color-white); border-color: var(--color-light-gray); cursor: not-allowed; }
+
+/* ---------- inputs ---------- */
+.input {
+  height: 32px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font: inherit;
+  font-size: var(--fs-body-md);
+  color: var(--color-charcoal);
+  min-width: 0;
+}
+.input::placeholder { color: var(--color-slate); }
+.input:focus { outline: none; border-color: var(--color-charcoal); box-shadow: var(--ring-focus); }
+.search { width: 260px; }
+
+/* ---------- list ---------- */
+.list { border-top: 1px solid var(--color-light-gray); }
+.row {
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 0 var(--space-12);
+  border-bottom: 1px solid var(--color-light-gray);
+  background: var(--color-white);
+}
+.row:hover { background: var(--color-light-gray-faint); }
+.row[aria-selected="true"] { background: var(--color-light-gray-soft); }
+.row.inactive .skill-name { color: var(--color-slate-soft); }
+.row.inactive .glyph { color: var(--color-slate-soft); }
+.glyph { width: 8px; height: 8px; flex: 0 0 8px; border: 1px solid var(--color-charcoal); background: transparent; }
+.glyph.on { background: var(--color-charcoal); }
+.glyph.hollow { border-color: var(--color-slate); }
+.skill-name { font-family: var(--font-mono); font-size: var(--fs-code); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source { color: var(--color-slate); font-size: var(--fs-body-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: auto; }
+.row-actions { display: flex; gap: var(--space-4); opacity: 0; }
+.row:hover .row-actions, .row:focus-within .row-actions { opacity: 1; }
+.row-actions .btn { height: 24px; padding: 0 var(--space-8); font-size: var(--fs-body-sm); }
+
+/* ---------- chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-light-gray-faint);
+  color: var(--color-slate);
+  font-size: var(--fs-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip.flagged { background: var(--color-charcoal); color: var(--color-white); }
+.chip-outline { background: var(--color-white); border: 1px solid var(--color-light-gray); }
+
+/* ---------- toggle ---------- */
+.toggle { width: 32px; height: 18px; border-radius: var(--radius-full); background: var(--color-light-gray); border: 0; position: relative; flex: 0 0 32px; padding: 0; }
+.toggle[aria-checked="true"] { background: var(--color-charcoal); }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: var(--radius-full); background: var(--color-white); transition: transform 120ms ease; }
+.toggle[aria-checked="true"]::after { transform: translateX(14px); }
+.toggle:focus-visible { outline: 1px solid var(--color-charcoal); outline-offset: 2px; }
+
+/* ---------- section head ---------- */
+.section-head { display: flex; align-items: baseline; gap: var(--space-8); padding: var(--space-24) 0 var(--space-8); }
+.section-title { font-size: var(--fs-label-lg); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.section-note { color: var(--color-slate); font-size: var(--fs-body-sm); }
+
+/* ---------- swatches / meta ---------- */
+.mono { font-family: var(--font-mono); font-size: var(--fs-code); }
+.muted { color: var(--color-slate); }
+.empty-line { color: var(--color-slate); font-size: var(--fs-body-md); padding: var(--space-24) 0; }
+
+/* PROTOTYPE — split-pane layout (chosen 2026-12-06). Throwaway. */
+
+/* Spacious by design: this pane is read, not scanned. The rail keeps the compact 36px rows. */
+.content { max-width: 1320px; }
+
+.split {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: var(--space-32);
+  border-top: 1px solid var(--color-light-gray);
+  align-items: start;
+  padding-top: var(--space-24);
+}
+@media (max-width: 1100px) { .split { grid-template-columns: 1fr; gap: var(--space-24); } }
+
+/* ---------- left rail (compact, scanned) ---------- */
+.bp-rail { position: sticky; top: var(--space-24); }
+.bp-master {
+  display: flex; align-items: center; gap: var(--space-8);
+  height: var(--row-h); padding: 0 var(--space-12); width: 100%;
+  background: transparent; border: 0; border-bottom: 1px solid var(--color-light-gray);
+  text-align: left; color: var(--color-charcoal); font: inherit;
+  border-radius: var(--radius-md);
+}
+.bp-master:hover { background: var(--color-light-gray-faint); }
+.bp-master[aria-current="true"] { background: var(--color-light-gray-soft); }
+.bp-master .skill-name { flex: 1; text-align: left; }
+.bp-master:focus-visible { outline: 1px solid var(--color-charcoal); outline-offset: -2px; }
+
+/* ---------- detail pane (read, so it gets air) ---------- */
+.bp-detail { min-width: 0; }
+.bp-detail-head { display: flex; align-items: center; gap: var(--space-12); }
+.bp-name {
+  font-size: var(--fs-headline-lg); font-weight: 700; margin: 0;
+  font-family: var(--font-mono); letter-spacing: -0.01em;
+}
+.bp-desc {
+  font-size: var(--fs-body-lg); color: var(--color-charcoal);
+  margin: var(--space-12) 0 0; max-width: 68ch; line-height: 1.6;
+}
+
+.bp-meta {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr);
+  gap: var(--space-12) var(--space-24);
+  margin: var(--space-24) 0 0; padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-light-gray);
+  border-bottom: 1px solid var(--color-light-gray);
+}
+.bp-meta dt { font-size: var(--fs-label-md); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate); padding-top: 3px; }
+.bp-meta dd { margin: 0; font-size: var(--fs-body-md); word-break: break-word; }
+.bp-meta dd.mono { line-height: 1.7; }
+
+/* ---------- SKILL.md preview in its own scroll frame ---------- */
+.bp-preview-block { margin-top: var(--space-24); }
+.bp-frame {
+  position: relative;
+  border: 1px solid var(--color-light-gray);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  overflow: hidden;
+}
+.bp-frame-bar {
+  display: flex; align-items: center; gap: var(--space-8);
+  height: 30px; padding: 0 var(--space-12);
+  background: var(--color-light-gray-faint);
+  border-bottom: 1px solid var(--color-light-gray);
+  font-family: var(--font-mono); font-size: var(--fs-label-sm);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate);
+}
+.bp-frame-bar .path { text-transform: none; letter-spacing: 0; font-size: var(--fs-code); color: var(--color-slate); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bp-frame-bar .count { margin-left: auto; letter-spacing: 0.04em; }
+
+.bp-skillmd {
+  height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-light-gray) transparent;
+}
+.bp-skillmd::-webkit-scrollbar { width: 10px; }
+.bp-skillmd::-webkit-scrollbar-track { background: transparent; }
+.bp-skillmd::-webkit-scrollbar-thumb { background: var(--color-light-gray); border-radius: var(--radius-full); border: 3px solid var(--color-white); }
+.bp-skillmd > *:first-child { margin-top: 0; }
+
+.bp-skillmd h3 {
+  font-size: var(--fs-headline-md); font-weight: 700;
+  margin: var(--space-24) 0 var(--space-8);
+}
+.bp-skillmd h4 {
+  font-size: var(--fs-body-md); font-weight: 700;
+  margin: var(--space-16) 0 var(--space-4);
+}
+.bp-skillmd p { margin: 0 0 var(--space-12); font-size: var(--fs-body-md); color: var(--color-charcoal); line-height: 1.65; max-width: 68ch; }
+.bp-skillmd ul { margin: 0 0 var(--space-12); padding-left: var(--space-24); }
+.bp-skillmd li { font-size: var(--fs-body-md); line-height: 1.65; margin-bottom: var(--space-4); }
+.bp-skillmd code { font-family: var(--font-mono); font-size: var(--fs-code); background: var(--color-light-gray-faint); padding: 1px 4px; border-radius: var(--radius-sm); }
+.bp-skillmd pre {
+  margin: 0 0 var(--space-12); background: var(--color-light-gray-faint);
+  border: 1px solid var(--color-light-gray); border-radius: var(--radius-sm);
+  padding: var(--space-12) var(--space-16); overflow-x: auto;
+}
+.bp-skillmd pre code { background: none; padding: 0; border: 0; font-size: var(--fs-code); color: var(--color-charcoal-deep); }
+.bp-skillmd hr { border: 0; border-top: 1px solid var(--color-light-gray); margin: var(--space-16) 0; }
+
+/* ---------- installed-in ---------- */
+.bp-installs { margin-top: var(--space-32); }
+
+</style>
+</head>
+<body>
+
+<!-- PROTOTYPE, throwaway. Split-pane layout chosen 2026-12-06 from variant B.
+     Fixture data is the real state of /home/lann/Projects/shelfry.
+     Open single.html (built from these files) if you just want to look at it. -->
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">Shelfry</span><span class="brand-version">prototype</span></div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">Skills</div>
+    <a class="nav-item" href="#" aria-current="page">Library<span class="nav-count">2</span></a>
+    <a class="nav-item" href="#">Workspaces<span class="nav-count">1</span></a>
+  </div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">Templates <span class="sidebar-tier">next</span></div>
+    <p class="sidebar-soon">Spec rules, theme files.</p>
+  </div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">App</div>
+    <a class="nav-item" href="#">Settings</a>
+  </div>
+
+  <div class="sidebar-foot">
+    library at
+    <span class="mono">~/shelfry</span>
+    node 26.13.1 · skills CLI ok
+  </div>
+</aside>
+
+<main class="main">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Skills library</h1>
+      <p class="page-sub">Skills this machine keeps. Workspaces link into them; the library holds the copy.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" data-check>Check updates</button>
+      <button class="btn btn-primary" data-import>Import…</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="toolbar">
+      <input class="input search" placeholder="Filter skills" data-filter />
+      <span class="spacer"></span>
+      <span class="muted" style="font-size:var(--fs-body-sm)" data-summary>2 items · 1 flagged</span>
+    </div>
+
+    <div data-list></div>
+  </div>
+</main>
+
+<script>
+// PROTOTYPE — split-pane, chosen 2026-12-06. Throwaway; not the app.
+const SKILLS = [
+  {
+    name: "context7-cli",
+    source: "upstash/context7",
+    path: "skills/context7-cli/SKILL.md",
+    hash: "457b5073",
+    installs: 2,
+    updated: "6 Dec 2026",
+    mode: "linked",
+    security: { flagged: true, detail: "Snyk · medium · 2 findings" },
+    description:
+      "Use the ctx7 CLI to fetch library documentation and configure Context7 MCP. Activate when the user mentions \"ctx7\" or \"context7\", needs current docs for any library, or needs to set up Context7 for their AI coding agent.",
+    lines: 128,
+    body: `
+      <h3>ctx7 CLI</h3>
+      <p>The Context7 CLI does two things: fetches up-to-date library documentation and sets up Context7 MCP for your editor.</p>
+      <p>Make sure the CLI is up to date before running commands:</p>
+      <pre><code>npm install -g ctx7@latest</code></pre>
+      <p>Or run directly without installing:</p>
+      <pre><code>npx ctx7@latest &lt;command&gt;</code></pre>
+      <h4>Fetch documentation</h4>
+      <p>Resolve a library name to a Context7 id, then pull the docs for a topic. Always resolve first — guessing an id wastes a request and often returns the wrong library.</p>
+      <pre><code>npx ctx7@latest library react
+npx ctx7@latest docs /facebook/react "useEffect cleanup"</code></pre>
+      <ul>
+        <li><code>library</code> — find the id for a package, framework, or product.</li>
+        <li><code>docs</code> — fetch documentation for an id and a topic.</li>
+        <li><code>mcp</code> — print the MCP server config for an editor.</li>
+      </ul>
+      <h4>Configure MCP</h4>
+      <p>Run setup for your editor; it writes the client config and prints what changed.</p>
+      <pre><code>npx ctx7@latest setup --editor claude-code</code></pre>
+      <hr />
+      <h4>When not to use it</h4>
+      <p>If the question is about a library you already have vendored locally, read the source instead — it is faster and it is the version you actually run.</p>
+    `,
+  },
+  {
+    name: "figcraft-cli",
+    source: "StrongTheDev/figcraft-cli-skill",
+    path: "SKILL.md",
+    hash: "4e657753",
+    installs: 2,
+    updated: "6 Dec 2026",
+    mode: "linked",
+    security: { flagged: false, detail: "gen + socket clean" },
+    description:
+      "Create, edit, inspect and render FigCraft design files (.figcraft) from the command line with figcraft-cli — no GUI needed. Use this whenever the user wants to design or mock up screens, pages or components.",
+    lines: 96,
+    body: `
+      <h3>figcraft-cli</h3>
+      <p><code>figcraft-cli</code> is FigCraft without a window. You drive it by feeding it commands and it saves a <code>.figcraft</code> document you can render to PNG and look at.</p>
+      <h4>1. Find the CLI (don't assume a path)</h4>
+      <p>It usually lives in FigCraft's install folder and is often not on PATH. Locate it in this order: the user's stated path → <code>FIGCRAFT_CLI</code> env var → <code>where figcraft-cli</code> → common install dirs.</p>
+      <pre><code>node scripts/figcraft-builder.js --where</code></pre>
+      <h4>2. The mental model</h4>
+      <ul>
+        <li>A <b>script</b> is JSONL — one command per line.</li>
+        <li><b>Discover commands instead of guessing</b>: <code>figcraft-cli commands --json --filter &lt;word&gt;</code>.</li>
+        <li>Steps can't reference earlier results, so write a small generator.</li>
+      </ul>
+      <h4>3. Render and look</h4>
+      <p>Rendering is the verification step. If you did not look at the PNG, you did not finish.</p>
+      <pre><code>figcraft-cli render result.figcraft --out result.png</code></pre>
+    `,
+  },
+];
+
+const WORKSPACES = [
+  { path: "/home/lann/Projects/shelfry", remote: "OkaaJelantik/shelfry", mode: "linked" },
+  { path: "/home/lann/Projects/sitepilot", remote: "OkaaJelantik/sitepilot", mode: "copied" },
+];
+
+const el = (html) => {
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+};
+
+function renderRail(selected) {
+  return SKILLS.map(
+    (s) => `
+    <button class="bp-master" data-skill="${s.name}" aria-current="${s.name === selected}">
+      <span class="glyph on"></span>
+      <span class="skill-name">${s.name}</span>
+      ${s.security.flagged ? '<span class="chip flagged" title="Security finding">!</span>' : ""}
+    </button>`
+  ).join("");
+}
+
+function renderDetail(s) {
+  return `
+    <div class="bp-detail" data-detail>
+      <div class="bp-detail-head">
+        <h2 class="bp-name">${s.name}</h2>
+        <span class="chip">${s.mode}</span>
+        ${s.security.flagged ? '<span class="chip flagged">snyk medium</span>' : ""}
+      </div>
+      <p class="bp-desc">${s.description}</p>
+
+      <dl class="bp-meta">
+        <dt>Source</dt><dd class="mono">${s.source}</dd>
+        <dt>Path</dt><dd class="mono">${s.path}</dd>
+        <dt>Hash</dt><dd class="mono">${s.hash}…</dd>
+        <dt>Updated</dt><dd>${s.updated}</dd>
+        <dt>Security</dt><dd>${s.security.detail}</dd>
+      </dl>
+
+      <div class="bp-preview-block">
+        <div class="bp-frame">
+          <div class="bp-frame-bar">
+            <span>Skill.md</span>
+            <span class="path">${s.path}</span>
+            <span class="count">${s.lines} lines</span>
+          </div>
+          <div class="bp-skillmd" tabindex="0" aria-label="SKILL.md contents, scrollable">${s.body}</div>
+        </div>
+      </div>
+
+      <div class="bp-installs">
+        <div class="section-head">
+          <span class="section-title">Installed in</span>
+          <span class="section-note">${WORKSPACES.length} workspaces</span>
+        </div>
+        <div class="list">
+          ${WORKSPACES.map(
+            (w) => `
+            <div class="row">
+              <span class="glyph hollow"></span>
+              <span class="skill-name">${w.remote}</span>
+              <span class="chip">${w.mode}</span>
+              <span class="source">${w.path}</span>
+            </div>`
+          ).join("")}
+        </div>
+      </div>
+    </div>`;
+}
+
+const slot = document.querySelector("[data-list]");
+const host = document.createElement("div");
+host.className = "split";
+slot.replaceWith(host);
+const railHost = document.createElement("div");
+railHost.className = "bp-rail";
+const detailHost = document.createElement("div");
+host.append(railHost, detailHost);
+
+let selected = SKILLS[0].name;
+
+function paint() {
+  const s = SKILLS.find((k) => k.name === selected) || SKILLS[0];
+  railHost.innerHTML = renderRail(s.name);
+  detailHost.innerHTML = renderDetail(s);
+  document.querySelectorAll(".bp-master").forEach((b) => {
+    b.addEventListener("click", () => {
+      selected = b.dataset.skill;
+      paint();
+    });
+  });
+}
+paint();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shelfry — UI prototype (throwaway)</title>
+<link rel="stylesheet" href="tokens.css?v=4" />
+<link rel="stylesheet" href="ui.css?v=4" />
+<link rel="stylesheet" href="variants.css?v=4" />
+</head>
+<body>
+
+<!-- PROTOTYPE, throwaway. Split-pane layout chosen 2026-12-06 from variant B.
+     Fixture data is the real state of /home/lann/Projects/shelfry.
+     Open single.html (built from these files) if you just want to look at it. -->
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">Shelfry</span><span class="brand-version">prototype</span></div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">Skills</div>
+    <a class="nav-item" href="#" aria-current="page">Library<span class="nav-count">2</span></a>
+    <a class="nav-item" href="#">Workspaces<span class="nav-count">1</span></a>
+  </div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">Templates <span class="sidebar-tier">next</span></div>
+    <p class="sidebar-soon">Spec rules, theme files.</p>
+  </div>
+
+  <div class="nav-group">
+    <div class="sidebar-label">App</div>
+    <a class="nav-item" href="#">Settings</a>
+  </div>
+
+  <div class="sidebar-foot">
+    library at
+    <span class="mono">~/shelfry</span>
+    node 26.13.1 · skills CLI ok
+  </div>
+</aside>
+
+<main class="main">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Skills library</h1>
+      <p class="page-sub">Skills this machine keeps. Workspaces link into them; the library holds the copy.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" data-check>Check updates</button>
+      <button class="btn btn-primary" data-import>Import…</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="toolbar">
+      <input class="input search" placeholder="Filter skills" data-filter />
+      <span class="spacer"></span>
+      <span class="muted" style="font-size:var(--fs-body-sm)" data-summary>2 items · 1 flagged</span>
+    </div>
+
+    <div data-list></div>
+  </div>
+</main>
+
+<script src="proto.js?v=4"></script>
+</body>
+</html>
