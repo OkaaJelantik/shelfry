@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "context7-cli": {
+      "commit": "a62040300196a8b07b3533a3fe6bdce906451c61",
+      "computedHash": "457b507354654aab4fb238bec9672adfad7c0185f510903e3954184113c9d3eb",
+      "skillPath": "skills/context7-cli/SKILL.md",
+      "source": "upstash/context7",
+      "sourceType": "github"
+    },
+    "figcraft-cli": {
+      "commit": "8f2661633f8ba9a5a0119cdfd3318e593b1bc270",
+      "computedHash": "4e657753322e23a57e46b2cd0667d9a44a4a0973a3738b4759da53664bc8cf1f",
+      "skillPath": "SKILL.md",
+      "source": "StrongTheDev/figcraft-cli-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
